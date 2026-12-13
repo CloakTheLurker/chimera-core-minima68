@@ -426,8 +426,12 @@ ECL_EXPORT void SetRenderingEnabled(int on) { g_machine.rendering = on != 0; }
 ECL_EXPORT uint32_t *GetVideoBgra(void) { return g_picture; }
 ECL_EXPORT int GetVideoWidth(void) { return XResolution; }
 ECL_EXPORT int GetVideoHeight(void) { return YResolution; }
-ECL_EXPORT int GetDisplayAspectX(void) { return XResolution; }
-ECL_EXPORT int GetDisplayAspectY(void) { return YResolution; }
+// the recommended display aspect for this machine is 5:4: the picture
+// itself stays 128x208, but its pixels are not square on the television
+// the original hardware drove, and the frontend stretches the picture
+// to the aspect reported here over the declared virtual size
+ECL_EXPORT int GetDisplayAspectX(void) { return 5; }
+ECL_EXPORT int GetDisplayAspectY(void) { return 4; }
 // 1,000,000 cycles a second, 60 pictures a second
 ECL_EXPORT int GetVsyncNumerator(void) { return 60; }
 ECL_EXPORT int GetVsyncDenominator(void) { return 1; }

@@ -62,6 +62,10 @@ once and seen to fail.
 - Sprite x wraps as an unsigned byte (Pico renderer), not as the Windows
   renderer's signed byte. Sprite limit 8 per line (Video.h), whatever
   upstream's readme says (16).
+- The recommended display aspect is 5:4 (`GetDisplayAspectX/Y` answer
+  5 and 4), over the 128x208 picture: the machine's pixels are not
+  square on the television the hardware drove. The gate's
+  `engine:input-polls` checks the runner reports `aspect=5:4`.
 - The keyboard queue ($FF81) reads empty in v1; the joystick byte is
   rewritten into ram[$FF80] each frame, and a read of $FF80 (only) is
   the lag signal and the input-poll callback.

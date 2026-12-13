@@ -206,8 +206,8 @@ if [ -n "$chimera_root" ] && [ -x "$runner" ] && [ -f "$package" ]; then
 		--dump "RAM=$work/polls.ram" --meta "$work/polls.meta" > "$work/polls.log" 2>&1
 	polls=$(sed -n 's/^inputPolls=//p' "$work/polls.meta" 2> /dev/null)
 	lags=$(sed -n 's/^lagFrames=//p' "$work/polls.meta" 2> /dev/null)
-	check "engine:input-polls" "the program's reads of the joystick reach Chimera as they happen: ${polls:-none} in 300 frames, ${lags:-?} of them lag frames; the memory is the run's without counting" \
-		sh -c "[ '${polls:-none}' != none ] && [ '${polls:-0}' -ge $(( 300 - ${lags:-300} )) ] && [ '${lags:-300}' -lt 300 ] && cmp -s '$work/polls.ram' '$work/engine.ram'"
+	check "engine:input-polls" "the program's reads of the joystick reach Chimera as they happen: ${polls:-none} in 300 frames, ${lags:-?} of them lag frames, at the machine's recommended display aspect of $(sed -n 's/^aspect=//p' "$work/polls.meta" 2> /dev/null); the memory is the run's without counting" \
+		sh -c "[ '${polls:-none}' != none ] && [ '${polls:-0}' -ge $(( 300 - ${lags:-300} )) ] && [ '${lags:-300}' -lt 300 ] && grep -q '^aspect=5:4' '$work/polls.meta' && cmp -s '$work/polls.ram' '$work/engine.ram'"
 else
 	report "engine:project" SKIP "needs CHIMERA_ROOT with build/dll/chimera-run and build/Cores/minima68.chimeraCore"
 	report "engine:input-polls" SKIP "needs CHIMERA_ROOT with build/dll/chimera-run and build/Cores/minima68.chimeraCore"
