@@ -1,0 +1,24 @@
+{
+ "package": "minima68",
+ "effectiveTerms": "MIT",
+ "commercialUse": "allowed",
+ "note": "The core is Inufuto's Minima68 (core/ only), under the MIT License (licenses/minima68-MIT.txt in this package); upstream's Pico platform, which needs the Pico SDK, TinyUSB and Petit FatFs, is not in the package. This repository's own files are MIT. The package contains no program of anyone's: a .BIN is the user's to supply.",
+ "components": [
+  {
+   "name": "chimera-core-minima68 (integration)",
+   "license": "MIT",
+   "url": "https://github.com/CloakTheLurker/chimera-core-minima68",
+   "commit": "{selfCommit}",
+   "file": "LICENSE",
+   "sourceUrl": "https://github.com/CloakTheLurker/chimera-core-minima68/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "Minima68 (Inufuto)",
+   "license": "MIT",
+   "url": "https://github.com/inufuto/Minima68",
+   "commit": "{submodule:extern/Minima68}",
+   "file": "licenses/minima68-MIT.txt",
+   "sourceUrl": "https://github.com/inufuto/Minima68/archive/{commit}.tar.gz"
+  }
+ ]
+}

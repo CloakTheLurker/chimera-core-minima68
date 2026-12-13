@@ -1,0 +1,15 @@
+{
+ "_comment": "This file lists the kinds of file a project of this core can hold. Chimera's New Project window is built from it. Each kind is called a slot. A project file records its files under the slot ids used here.",
+ "slots": [
+  {
+   "id": "game",
+   "title": "slot.game",
+   "min": 1,
+   "max": 1,
+   "formats": [
+    "bin"
+   ],
+   "help": "slot.game.help"
+  }
+ ]
+}

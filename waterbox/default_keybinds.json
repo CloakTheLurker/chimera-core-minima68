@@ -1,0 +1,16 @@
+{
+ "_comment": [
+  "The arrows move, Fire is on X (Z and Space work too) and Start on Enter (X on the machine's keyboard is Start; here X is Fire, as on other cores).",
+  "The buttons are also on the first game controller: the directional pad and the left stick are the arrows, Fire is A, Start is Start, as the NES core has them."
+ ],
+ "AllTrollers": {
+  "Minima68 Controls": {
+   "Up": "Up, J1 POV0U, X1 DpadUp, X1 LStickUp",
+   "Down": "Down, J1 POV0D, X1 DpadDown, X1 LStickDown",
+   "Left": "Left, J1 POV0L, X1 DpadLeft, X1 LStickLeft",
+   "Right": "Right, J1 POV0R, X1 DpadRight, X1 LStickRight",
+   "Fire": "X, Z, Space, J1 B2, X1 A",
+   "Start": "Enter, C, J1 B10, X1 Start"
+  }
+ }
+}

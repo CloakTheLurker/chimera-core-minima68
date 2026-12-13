@@ -1,0 +1,4 @@
+[submodule "extern/Minima68"]
+	path = extern/Minima68
+	url = https://github.com/inufuto/Minima68.git
+	branch = 
