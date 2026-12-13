@@ -61,7 +61,15 @@ which Chimera's `chimera-run --project` then plays.
 
 ```sh
 CHIMERA_ROOT=<chimera checkout> bash waterbox/run-gate.sh
+TMPDIR=$PWD/build/t bash tests/run-frontend.sh --chimera-root <chimera checkout>
 ```
+
+The second runs the package in Chimera's window, headless (no display is
+needed): the Qt window (`tools/ci-chimera.sh` build), or CSX's `Chimera.exe`
+under mono with an Xvfb when no display answers, driven by Lua
+(`tests/frontend-ram.lua`). It plays the test program and each program in
+`tests/games-local/` for 300 frames with Fire held, and compares the RAM
+domain the window leaves with the headless runner's.
 
 It runs every test and says, for each, what was compared. Everything runs
 with no file of anyone's: `tests/make-testprog.py` writes a Minima68
