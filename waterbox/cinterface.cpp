@@ -177,6 +177,11 @@ ECL_INVISIBLE static bool g_watchAny[kWatchKinds];
 
 typedef uintptr_t (*MemCall)(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 
+// the low-pass filter's setting and state (see EmitSample): plain guest
+// memory, so the state is in every savestate
+static bool g_lowPass;
+static int32_t g_lpState;
+
 // forward: the machine below reports its reads, writes and fetches here
 class Minima68Core;
 
@@ -337,6 +342,16 @@ public:
 			v = -32768;
 		if (v > 32767)
 			v = 32767;
+		// the project's low-pass setting: a one-pole filter (a quarter
+		// of the way to each sample, about 1.5 kHz at 32,768 Hz) softens
+		// the square waves' edges, whose harmonics alias at this rate.
+		// Its state is plain guest memory, so a savestate carries it and
+		// the filtered sound continues identically after a load.
+		if (g_lowPass)
+		{
+			g_lpState += (v - g_lpState) >> 2;
+			v = g_lpState;
+		}
 		if (audioSamples < 1024)
 		{
 			audio[audioSamples * 2] = (int16_t)v;
@@ -548,6 +563,8 @@ ECL_EXPORT int Init(void)
 	memcpy(g_machine.Ram() + Minima68::StartAddress, bin, (size_t)size);
 	free(bin);
 	g_machine.Reset();
+	g_lowPass = wbx_setting_bool("lowPass", 1) != 0;
+	g_lpState = 0;
 	memset(g_picture, 0, sizeof g_picture);
 	memset(g_held, 0, sizeof g_held);
 	g_inputRead = false;

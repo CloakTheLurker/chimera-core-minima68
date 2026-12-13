@@ -149,6 +149,25 @@ idle_nonzero="$(python3 -c "import sys; d=open(sys.argv[1],'rb').read(); print(a
 check "prog:sound" "600 frames hold $total samples with Fire held and $idle_total without (600 frames of 60 a second at 32,768 a second is 327,680); the idle run is not silent ($idle_nonzero) and the held run's sound differs from it" \
 	sh -c "[ $total = 327680 ] && [ $idle_total = 327680 ] && [ '$idle_nonzero' = True ] && ! cmp -s '$work/snd-av/audio.raw' '$work/idle-av/audio.raw'"
 
+# the low-pass setting: on by default, the machine's samples unchanged
+# in count and picture, and its one-pole state part of the savestate
+folder lpon "$progs/testprog.bin"; printf '{"lowPass":true}' > "$work/lpon/settings"
+folder lpoff "$progs/testprog.bin"; printf '{"lowPass":false}' > "$work/lpoff/settings"
+mkdir -p "$work/lpdef-av" "$work/lpon-av" "$work/lponbox-av" "$work/lpoff-av" "$work/lponrr-av"
+lprun="--frames 600 --report 5 --press 4:100:400"
+nat lpdef t $lprun --av-stream "$work/lpdef-av"
+nat lponr lpon $lprun --av-stream "$work/lpon-av"
+box lpon-box lpon $lprun --av-stream "$work/lponbox-av"
+box lpon-rr lpon $lprun --rerecord --av-stream "$work/lponrr-av"
+nat lpoffr lpoff $lprun --av-stream "$work/lpoff-av"
+lpfirst="$(python3 -c "
+import struct, sys
+on = struct.unpack('<h', open(sys.argv[1], 'rb').read(2))[0]
+off = struct.unpack('<h', open(sys.argv[2], 'rb').read(2))[0]
+print(abs(on) * 4 <= abs(off) + 4)" "$work/lpon-av/audio.raw" "$work/lpoff-av/audio.raw" 2> /dev/null)"
+check "prog:sound-filter" "with no setting given the sound is the filtered one (Low-pass on by default): its 600 frames hold the same $(($(wc -c < "$work/lpon-av/audio.raw" 2> /dev/null) / 4)) samples as explicit on and as off, the filtered first sample is a quarter of the raw one's ($lpfirst), the filtered sound differs from the raw one, a state saved and loaded every frame continues it unchanged, the sandbox's filtered sound is the native one, and the machine's memory, picture and lag are the same filtered or not" \
+	sh -c "[ $(wc -c < '$work/lpdef-av/audio.raw') = $(wc -c < '$work/lpoff-av/audio.raw') ] && cmp -s '$work/lpdef-av/audio.raw' '$work/lpon-av/audio.raw' && cmp -s '$work/lpon-av/audio.raw' '$work/lponbox-av/audio.raw' && cmp -s '$work/lpon-av/audio.raw' '$work/lponrr-av/audio.raw' && ! cmp -s '$work/lpon-av/audio.raw' '$work/lpoff-av/audio.raw' && [ '$lpfirst' = True ] && awk '/^frame/ {print \$2, \$4, \$7, \$12}' '$work/lponr.out' > '$work/lpon.stream2' && awk '/^frame/ {print \$2, \$4, \$7, \$12}' '$work/lpoffr.out' > '$work/lpoff.stream2' && cmp -s '$work/lpon.stream2' '$work/lpoff.stream2'"
+
 # ------------------------------------------------- native and sandbox, states
 allrun="--frames 600 --report 10 --press 0:80:30 --press 4:200:100 --press 5:400:5"
 nat all t $allrun

@@ -66,6 +66,10 @@ once and seen to fail.
   5 and 4), over the 128x208 picture: the machine's pixels are not
   square on the television the hardware drove. The gate's
   `engine:input-polls` checks the runner reports `aspect=5:4`.
+- The `lowPass` project setting (bool, default on) switches a one-pole
+  integer low-pass filter (~1.5 kHz) on the mixed sound; its state is
+  plain guest memory (in savestates), it is read at `Init` only, and a
+  movie records it like every setting. Off is upstream's raw square.
 - The keyboard queue ($FF81) reads empty in v1; the joystick byte is
   rewritten into ram[$FF80] each frame, and a read of $FF80 (only) is
   the lag signal and the input-poll callback.

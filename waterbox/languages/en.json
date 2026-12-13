@@ -7,6 +7,8 @@
 		"error.too_short": "'%1' is empty (%2 bytes); a Minima68 program file (.BIN) holds the program that runs at $0100.",
 		"setting.machine": "Machine",
 		"setting.machine.about": "The Minima68, Inufuto's fictional 8-bit machine around an MC6800. It has one model.",
+		"setting.lowpass": "Low-pass filter",
+		"setting.lowpass.about": "Softens the square-wave sound with a one-pole low-pass filter (about 1.5 kHz). It shapes a project's sound, so a movie records it; turn it off for the machine's raw square waves.",
 		"slot.game": "Program (.BIN)",
 		"slot.game.help": "A Minima68 program: a raw binary loaded at $0100 (52 KB at most, up to the tile patterns at $D000)."
 	}
