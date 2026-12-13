@@ -69,8 +69,14 @@ once and seen to fail.
 - The keyboard queue ($FF81) reads empty in v1; the joystick byte is
   rewritten into ram[$FF80] each frame, and a read of $FF80 (only) is
   the lag signal and the input-poll callback.
-- Trace exports answer empty and memory watches are refused in v1; the
-  bus scopes and registers answer for real.
+- Trace and memory watches are exposed (the gambatte protocol): the
+  trace is recorded at upstream's `Debugger::PauseRequired` fetch hook
+  (never returning true - that wedges upstream's fetch loop) with
+  disassembly suppressed from watch hits and the key queue; watches
+  (64 a kind, any-address at UINT64_MAX, replaceable reads/writes) live
+  in invisible memory, an opcode fetch is not a data read, and pokes
+  do not count as writes. The gate's `watch:*`/`trace:*` legs and the
+  frontend's `window:trace` leg cover them.
 - Upstream WAI-while-halted re-execution is left as-is (Cate programs
   poll a vsync counter instead); a program that uses WAI is the trigger
   to patch it as patches/0001 and prove it.

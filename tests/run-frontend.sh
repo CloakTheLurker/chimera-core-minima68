@@ -189,6 +189,33 @@ else
 	report "window:program" FAIL "the memory differs from the headless runner's (or one of the two is missing), or Fire and Down did not reach the program ($seen)"
 fi
 
+# ---- the trace in the window: Lua's trace library, where there is one
+# (CSX 1.8.1+). The log must be the harness runner's trace of the same
+# frames word for word. A frontend whose Lua has no trace library
+# answers SKIPTRACE from the script instead.
+tframes=10
+make_project trt "$tframes" "$work/progs/testprog.bin"
+"$nativebin" "$work/probe" --frames "$tframes" --trace-out "$work/trc-harness.txt" > "$work/trc-harness.log" 2>&1
+sed 's/\t/  /g' "$work/trc-harness.txt" > "$work/trc-harness.flat.txt"
+printf 'frames=%s\nlog=%s\nmeta=%s\n' "$tframes" "$work/trc.log" "$work/trc.meta.txt" > "$work/job.trace.txt"
+trc_cfg="$base_cfg"
+if [ "$frontend" = csx ]; then cp "$base_cfg" "$work/config.trc.ini"; trc_cfg="$work/config.trc.ini"; fi
+launch_window "$trc_cfg" "$work/trt/trt.chimeraProject" "$here/frontend-trace.lua" "$work/job.trace.txt" "$work/trc.log.run"
+trc_status="$(sed -n 's/^status=//p' "$work/trc.meta.txt" 2>/dev/null)"
+if [ "$trc_status" = SKIPTRACE ]; then
+	report "window:trace" SKIP "this frontend's Lua has no trace library (CSX 1.8.1+ has one); the trace is covered by the gate's trace legs"
+elif [ "$trc_status" = OK ] && [ "$(sed -n 's/^open=//p' "$work/trc.meta.txt")" = true ] \
+	&& [ "$(sed -n 's/^start=//p' "$work/trc.meta.txt")" = true ] \
+	&& [ "$(sed -n 's/^logging=//p' "$work/trc.meta.txt")" = true ] \
+	&& [ "$(sed -n 's/^file=//p' "$work/trc.meta.txt")" = true ] \
+	&& [ "$(sed -n 's/^stop=//p' "$work/trc.meta.txt")" = true ] \
+	&& [ "$(sed -n 's/^stopfile=//p' "$work/trc.meta.txt")" = true ] \
+	&& cmp -s "$work/trc-harness.flat.txt" "$work/trc.log"; then
+	report "window:trace" PASS "Lua opened the Trace Logger ($frontend), started it, logged $tframes frames to a file and stopped: $(wc -l < "$work/trc.log") lines, word for word the harness runner's trace of the same frames"
+else
+	report "window:trace" FAIL "the trace run did not finish cleanly: $(sed -n 's/^detail=//p' "$work/trc.meta.txt" 2>/dev/null) $(tail -2 "$work/trc.log.run" 2>/dev/null | tr '\n' ' ' | cut -c1-200)"
+fi
+
 # ---- the programs of yours
 found=0
 for g in "$root/tests/games-local"/*.bin; do

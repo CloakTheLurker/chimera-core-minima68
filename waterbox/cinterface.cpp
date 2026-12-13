@@ -123,10 +123,67 @@ struct EffectState
 	}
 };
 
+// ---- the trace ------------------------------------------------------------------
+// One line per instruction fetched, taken at upstream's Debugger hook
+// (Cpu6800 calls PauseRequired at every fetch; ours never pauses - it
+// records, and answers false). The buffer and its counters are invisible:
+// in no savestate, drained and cleared by the engine once a frame, as
+// the other cores' traces are. On overflow the line is dropped and the
+// flag is left for the frontend to report.
+enum { kTraceBytes = 8 << 20 };
+ECL_INVISIBLE static char g_trace[kTraceBytes];
+ECL_INVISIBLE static int g_traceUsed, g_traceLines, g_traceEnabled, g_traceOverflow;
+
+static void trace_clear_buffer()
+{
+	g_traceUsed = g_traceLines = g_traceOverflow = 0;
+	g_trace[0] = '\0';
+}
+
+static void trace_append(const char *line)
+{
+	const int n = (int)strlen(line);
+	if (g_traceUsed + n + 1 > kTraceBytes)
+	{
+		g_traceOverflow = 1;
+		return;
+	}
+	memcpy(g_trace + g_traceUsed, line, n);
+	g_traceUsed += n;
+	g_trace[g_traceUsed++] = '\0';
+	g_traceLines++;
+}
+
+// ---- memory watches (breakpoints and watchpoints) -------------------------------
+// The engine hands the guest address of its callback slot over with
+// SetMemoryCallback. Kinds: 0 an instruction about to run, 1 a read,
+// 2 a write, of the one system bus (scope 0). Hits carry the access's
+// byte (0 for an instruction); for kinds 1 and 2 the engine's answer
+// may replace that byte before the machine reads or writes it
+// (GetMemoryCallbackReplaceable offers bits 1 and 2 next to the
+// engine's 1.2.x, which reads the bitmask). The watch table and the
+// callback address are invisible: in no savestate, so watches survive
+// a load in the same session and are gone in a new sandbox, as the
+// engine promises. Two upstream wrinkles: a read answered for $FF81
+// still returns the key queue's byte (upstream reads the queue after
+// this core's ReadMemory), and a poke through PokeBus is a debugger
+// write, so it does not count as a hit (see PokeBus).
+enum { kWatchKinds = 3, kWatchMax = 64 };
+ECL_INVISIBLE static uint64_t g_memCallback;
+ECL_INVISIBLE static uint64_t g_memPc;
+ECL_INVISIBLE static uint16_t g_watchAddr[kWatchKinds][kWatchMax];
+ECL_INVISIBLE static uint8_t g_watchCount[kWatchKinds];
+ECL_INVISIBLE static bool g_watchAny[kWatchKinds];
+
+typedef uintptr_t (*MemCall)(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+
+// forward: the machine below reports its reads, writes and fetches here
+class Minima68Core;
+
 class Minima68Core : public Minima68
 {
 public:
-	Minima68Core() : Minima68(nullptr) {}
+	Minima68Core() : Minima68(&debugger) {}
 
 	uint32_t colors[ColorCount] = {};
 	uint8_t page = 0;
@@ -138,6 +195,75 @@ public:
 	int audioSamples = 0;
 	bool rendering = true;
 	mutable bool inputReadThisFrame = false;
+	// while the trace disassembles an instruction, its operand reads are
+	// the debugger's, not the machine's: no watch fires for them and the
+	// key queue is not consumed
+	mutable bool inDisassembly = false;
+
+	// upstream's debugger hook, at every instruction fetch: record the
+	// trace line (registers as they stand before the instruction runs)
+	// and report an execute hit, then let the instruction run - a
+	// returned true would wedge upstream's fetch loop, whose clock count
+	// has already run out, and Chimera pauses between frames anyway
+	struct DebuggerImpl : public Debugger
+	{
+		Minima68Core *owner;
+		explicit DebuggerImpl(Minima68Core *o) : owner(o) {}
+		bool PauseRequired(const ::Cpu *cpu, uint16_t address) override;
+		void Pause() override {}
+	};
+	DebuggerImpl debugger{ this };
+
+	// one watch hit, if the table has this address (or any address):
+	// the callback slot's answers are (kind, scope, address, value,
+	// size 1, replacement pointer or 0); a nonzero answer with a
+	// replacement pointer replaces the byte
+	bool FireWatch(int kind, uint16_t address, unsigned value, unsigned *replacement) const
+	{
+		if (!g_memCallback)
+			return false;
+		if (!g_watchAny[kind])
+		{
+			bool found = false;
+			for (int i = 0; i < g_watchCount[kind]; i++)
+				if (g_watchAddr[kind][i] == address)
+				{
+					found = true;
+					break;
+				}
+			if (!found)
+				return false;
+		}
+		g_memPc = Cpu().CurrentInstructionAddress();
+		uint64_t rv = value;
+		const uintptr_t ret = ((MemCall)g_memCallback)(kind, 0, address, value, 1,
+			replacement ? (uintptr_t)&rv : 0);
+		if (replacement && ret)
+		{
+			*replacement = (unsigned)rv;
+			return true;
+		}
+		return false;
+	}
+
+	void OnFetch(uint16_t address)
+	{
+		if (g_traceEnabled)
+		{
+			AssemblyElement element;
+			inDisassembly = true;
+			Cpu().BuildAssemblyElement(address, &element);
+			inDisassembly = false;
+			char line[128];
+			snprintf(line, sizeof line, "%04X %s %s | A:%02X B:%02X X:%04X SP:%04X CC:%02X",
+				address, element.mnemonic.c_str(), element.operand.c_str(),
+				Cpu().ReadRegister(0), Cpu().ReadRegister(1), Cpu().ReadRegister(2),
+				Cpu().ReadRegister(4), Cpu().ReadRegister(5));
+			trace_append(line);
+		}
+		if (g_watchAny[0] || g_watchCount[0])
+			FireWatch(0, address, 0, nullptr);
+	}
 
 	// the joystick read is the lag signal: Cate's ScanKeys reads $FF80
 	// every frame it looks at the controls
@@ -149,7 +275,29 @@ public:
 			if (g_inputPoll)
 				g_inputPoll(0, 0, 0, 0, 0, 0);
 		}
-		return Minima68::ReadMemory(address);
+		uint8_t value = Minima68::ReadMemory(address);
+		// a read of the current instruction's own address is mostly its
+		// opcode fetch, which the execute kind reports instead; operand
+		// fetches (the bytes after it) do read as data reads here
+		if (!inDisassembly && address != Cpu().CurrentInstructionAddress()
+			&& (g_watchAny[1] || g_watchCount[1]))
+		{
+			unsigned replacement = value;
+			if (FireWatch(1, address, value, &replacement))
+				value = (uint8_t)replacement;
+		}
+		return value;
+	}
+
+	void WriteMemory(uint16_t address, uint8_t value) override
+	{
+		if (!inDisassembly && (g_watchAny[2] || g_watchCount[2]))
+		{
+			unsigned replacement = value;
+			if (FireWatch(2, address, value, &replacement))
+				value = (uint8_t)replacement;
+		}
+		Minima68::WriteMemory(address, value);
 	}
 
 	void SetColor(int index, uint8_t r, uint8_t g, uint8_t b) override
@@ -298,6 +446,12 @@ public:
 		}
 	}
 };
+
+bool Minima68Core::DebuggerImpl::PauseRequired(const ::Cpu *, uint16_t address)
+{
+	owner->OnFetch(address);
+	return false;
+}
 
 static Minima68Core g_machine;
 static char g_loadError[512];
@@ -476,10 +630,16 @@ ECL_EXPORT const uint8_t *ReadBus(int32_t bus, int64_t addr, int32_t len)
 ECL_EXPORT void PokeBus(int32_t bus, int32_t addr, int32_t value)
 {
 	if (bus == 0 && addr >= 0 && addr < 0x10000)
+	{
 		// MemorySpaceAt answers a const MemorySpace* (upstream's
 		// AbstractEmulator declares it so) though Write is the
 		// non-const half of its interface; the machine is ours here.
+		// A poke is the debugger's write, not the machine's, so no
+		// watch fires for it (the inDisassembly flag says so).
+		g_machine.inDisassembly = true;
 		const_cast<MemorySpace *>(g_machine.MemorySpaceAt(0))->Write((uint16_t)addr, (uint8_t)value);
+		g_machine.inDisassembly = false;
+	}
 }
 
 // no battery-backed memory: programs keep nothing between runs
@@ -488,15 +648,21 @@ ECL_EXPORT const char *GetSaveDataFileName(int32_t) { return ""; }
 ECL_EXPORT int64_t GetSaveDataFileSize(int32_t) { return 0; }
 ECL_EXPORT const uint8_t *GetSaveDataFileBuffer(int32_t) { return nullptr; }
 
-// no trace in v1: the CPU's disassembly exists upstream, but the sink is
-// left for the core's second step
-ECL_EXPORT void TraceSetEnabled(int32_t) {}
-ECL_EXPORT int32_t TraceGetLineCount(void) { return 0; }
-ECL_EXPORT int32_t TraceGetUsedBytes(void) { return 0; }
-ECL_EXPORT const char *TraceGetBuffer(void) { return ""; }
-ECL_EXPORT void TraceClear(void) {}
-ECL_EXPORT int32_t TraceGetOverflow(void) { return 0; }
-ECL_EXPORT const char *TraceGetHeader(void) { return "Minima68: PC"; }
+// the trace sink, for the engine's Trace Logger: enabling switches the
+// recording on at the next fetch; disabling clears the buffer. The
+// engine drains the buffer once a frame and clears it.
+ECL_EXPORT void TraceSetEnabled(int32_t on)
+{
+	g_traceEnabled = on ? 1 : 0;
+	if (!on)
+		trace_clear_buffer();
+}
+ECL_EXPORT int32_t TraceGetLineCount(void) { return g_traceLines; }
+ECL_EXPORT int32_t TraceGetUsedBytes(void) { return g_traceUsed; }
+ECL_EXPORT const char *TraceGetBuffer(void) { return g_trace; }
+ECL_EXPORT void TraceClear(void) { trace_clear_buffer(); }
+ECL_EXPORT int32_t TraceGetOverflow(void) { return g_traceOverflow; }
+ECL_EXPORT const char *TraceGetHeader(void) { return "Minima68: PC, instruction | A, B, X, SP, CC"; }
 
 // the registers upstream keeps: A, B, X, PC, SP, CC
 ECL_EXPORT int32_t GetRegisterCount(void) { return g_machine.Cpu().GetRegisterCount(); }
@@ -522,15 +688,63 @@ ECL_EXPORT int64_t GetExecutedCycles(void)
 	return (int64_t)((g_machine.frameIndex * 1000000ULL) / 60);
 }
 
-// memory watches are not offered in v1 (the CPU reads its memory through
-// MemorySpace, which a watch could wrap); the scopes still answer so the
-// engine's probe finds the one bus, and taking a watch is refused
-static uint64_t g_memPc;
+// the memory callbacks: the one scope (the system bus), the callback
+// address the engine hands over, and the watch table itself.
+// AddMemoryWatch answers 1 when it took the watch, 0 when it cannot (a
+// kind or scope it lacks, an address outside the bus, or the table
+// full); watches are taken between frames. Address UINT64_MAX is an
+// any-address watch of that kind.
 ECL_EXPORT const char *GetMemoryCallbackScopes(void) { return "System Bus"; }
-ECL_EXPORT void SetMemoryCallback(uint64_t) {}
-ECL_EXPORT int32_t AddMemoryWatch(int32_t, int32_t, uint64_t) { return 0; }
-ECL_EXPORT void RemoveMemoryWatch(int32_t, int32_t, uint64_t) {}
-ECL_EXPORT int32_t GetMemoryCallbackReplaceable(void) { return 0; }
+ECL_EXPORT void SetMemoryCallback(uint64_t fn)
+{
+	g_memCallback = fn;
+}
+ECL_EXPORT int32_t AddMemoryWatch(int32_t kind, int32_t scope, uint64_t address)
+{
+	if (kind < 0 || kind >= kWatchKinds || scope != 0)
+		return 0;
+	if (address == UINT64_MAX)
+	{
+		g_watchAny[kind] = true;
+		return 1;
+	}
+	if (address > 0xFFFF)
+		return 0;
+	uint8_t &count = g_watchCount[kind];
+	for (int i = 0; i < count; i++)
+		if (g_watchAddr[kind][i] == address)
+			return 1;
+	if (count >= kWatchMax)
+		return 0;
+	g_watchAddr[kind][count++] = (uint16_t)address;
+	return 1;
+}
+ECL_EXPORT void RemoveMemoryWatch(int32_t kind, int32_t scope, uint64_t address)
+{
+	if (kind < 0 || kind >= kWatchKinds || scope != 0)
+		return;
+	if (address == UINT64_MAX)
+	{
+		g_watchAny[kind] = false;
+		return;
+	}
+	uint8_t &count = g_watchCount[kind];
+	for (int i = 0; i < count; i++)
+		if (g_watchAddr[kind][i] == address)
+		{
+			g_watchAddr[kind][i] = g_watchAddr[kind][--count];
+			break;
+		}
+}
+ECL_EXPORT int32_t GetMemoryCallbackReplaceable(void)
+{
+	return (1 << 1) | (1 << 2);
+}
+
+// The address of the instruction making the access being reported, set
+// before each call (for an instruction, its own); the CPU's snapshot of
+// its current instruction, so an access with no instruction of its own
+// (an interrupt's stack pushes) reads as the previous instruction's.
 ECL_EXPORT const uint64_t *GetMemoryCallbackPc(void) { return &g_memPc; }
 
 } // extern "C"

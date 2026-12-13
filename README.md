@@ -108,10 +108,10 @@ and anything a licence does not plainly allow.
 - The keyboard character queue ($FF81) always reads empty: programs are
   played with the joystick (Up, Down, Left, Right, Fire, Start); anything
   typed on the machine's keyboard gets no characters.
-- No CPU trace in the Trace Logger (the exports answer empty); the
-  registers do answer, from upstream's own register views.
-- Memory watches (breakpoints on addresses) are refused; the bus scopes
-  still answer.
+- The CPU trace (Trace Logger) and the memory watches (execute, read and
+  write, with byte replacement on reads and writes) are exposed, as in
+  the other cores; the trace is taken at upstream's fetch hook and never
+  pauses the machine.
 - Upstream's WAI instruction, while halted, runs again each cycle and
   pushes registers again (its fetch returns early when halted). Programs
   written with Inufuto's Cate runtime wait on the vsync interrupt by
