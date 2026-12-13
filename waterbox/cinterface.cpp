@@ -28,6 +28,11 @@
 #include <waterbox_settings.h>
 #include <waterbox_slots.h>
 
+/* this core's windows in Chimera's Emulator menu: miniBox's ready-made ones,
+ * built on its exports (Chimera has no tool of its own for a core) */
+#define WBX_WINDOWS_IMPLEMENTATION
+#include <waterbox_windows.h>
+
 #include "Input.h"
 #include "MemoryMap.h"
 #include "Minima68.h"
@@ -357,7 +362,17 @@ ECL_EXPORT int Init(void)
 	uint8_t *bin = (uint8_t *)read_file(gameName, &size);
 	if (!bin)
 	{
-		snprintf(g_loadError, sizeof g_loadError, "error.not_read" TEXT_ARG "%s", gameName);
+		// read_file answers null for an empty file as for a missing
+		// one; tell them apart so an empty .BIN is refused as too
+		// short, not as unreadable
+		FILE *f = fopen(gameName, "rb");
+		if (f)
+		{
+			fclose(f);
+			snprintf(g_loadError, sizeof g_loadError, "error.too_short" TEXT_ARG "%s" TEXT_ARG "0", gameName);
+		}
+		else
+			snprintf(g_loadError, sizeof g_loadError, "error.not_read" TEXT_ARG "%s", gameName);
 		return 0;
 	}
 	// a program runs at $0100 up to the tile patterns at $D000, which
