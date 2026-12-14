@@ -20,10 +20,17 @@ name: chimera waterbox core
 # tests/games-local holds where they exist.
 
 on:
+  # Documentation-only changes do not need the build and tests.
   pull_request:
     branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   push:
     branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
   schedule:
     # 06:20 UTC. A nightly is published only when main moved since the last
