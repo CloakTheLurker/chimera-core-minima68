@@ -1,6 +1,15 @@
 MIT License
 
-Copyright (c) 2026 the Chimera contributors
+Minima68 is an AI-generated software component developed as part of Chimera.
+
+Its implementation was produced using LLM coding agents. No individual copyright ownership is claimed over the AI-generated source code.
+
+Project attribution: Chimera
+Development: Sergio Martin
+Implementation: AI-assisted / LLM-generated
+Maintenance: Chimera contributors
+
+Original upstream code, third-party contributions, and their respective copyright notices and licensing terms remain acknowledged and applicable.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
