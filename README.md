@@ -117,3 +117,16 @@ and anything a licence does not plainly allow.
   written with Inufuto's Cate runtime wait on the vsync interrupt by
   polling a counter, not with WAI, so this does not bite them; it is left
   as upstream has it until a program that uses WAI shows it wrong.
+
+## AI assistance
+
+This core was written with AI assistance: an AI coding agent
+(Muse Ember 1.1) did the implementation, tests and documents under the
+repository owner's direction. The owner set the scope and made every
+decision that mattered - the core's shape, the frame and sound model,
+the debugger surface, the display aspect, the low-pass setting and the
+publishing - and the machine claims here are checked against upstream
+Minima68's own sources and Inufuto's released Cate programs (Impetus,
+Mazy, Neuras and Ruptus run through the core; docs/SCOPE.md records the
+scope), not taken on trust. Treat the code as any other: read it, run
+the gate, and judge it on what it does.
