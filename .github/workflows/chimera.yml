@@ -20,17 +20,36 @@ name: chimera waterbox core
 # tests/games-local holds where they exist.
 
 on:
-  # Documentation-only changes do not need the build and tests.
+  # Documentation-only changes do not need the build and tests. The paths
+  # filter ignores Markdown, text files, docs and licence texts, while still
+  # running for code-coupled text files such as meson_options.txt and test
+  # inputs.
   pull_request:
     branches: [ "main" ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+    paths:
+      - '**'
+      - '!**.md'
+      - '!**.txt'
+      - '!docs/**'
+      - '!licenses/**'
+      - '!LICENSE'
+      - '!COPYING'
+      - '!NOTICE'
+      - 'meson_options.txt'
+      - 'tests/**/*.txt'
   push:
     branches: [ "main" ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+    paths:
+      - '**'
+      - '!**.md'
+      - '!**.txt'
+      - '!docs/**'
+      - '!licenses/**'
+      - '!LICENSE'
+      - '!COPYING'
+      - '!NOTICE'
+      - 'meson_options.txt'
+      - 'tests/**/*.txt'
   workflow_dispatch:
   schedule:
     # 06:20 UTC. A nightly is published only when main moved since the last
