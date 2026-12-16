@@ -1,6 +1,5 @@
 {
 	"texts": {
-		"common.a_saved_data_file_is_identified": "a saved-data file is identified by its extension, .sav.",
 		"error.no_file": "No program file (.BIN) is in the project.",
 		"error.not_read": "The program '%1' could not be read.",
 		"error.too_long": "'%1' is %2 bytes, longer than a Minima68 program can be (%3 bytes from $0100 to the tile patterns at $D000).",

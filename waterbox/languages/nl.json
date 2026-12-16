@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Er is geen programmabestand (.BIN) in het project.",
+		"error.not_read": "Het programma '%1' kon niet worden gelezen.",
+		"error.too_long": "'%1' is %2 bytes, langer dan een programma voor Minima68 kan zijn (%3 bytes van $0100 tot de tegelpatronen bij $D000).",
+		"error.too_short": "'%1' is leeg (%2 bytes); een programmabestand voor Minima68 (.BIN) bevat het programma dat bij $0100 draait.",
+		"setting.machine": "Machine",
+		"setting.machine.about": "De Minima68, Inufuto's fictieve 8-bits machine rond een MC6800. Hij heeft één model.",
+		"setting.lowpass": "Laagdoorlaatfilter",
+		"setting.lowpass.about": "Verzacht het blokgolfgeluid met een laagdoorlaatfilter van de eerste orde (ongeveer 1,5 kHz). Het vormt het geluid van een project, dus een film neemt het op; zet het uit voor de ruwe blokgolven van de machine.",
+		"slot.game": "Programma (.BIN)",
+		"slot.game.help": "Een programma voor Minima68: een ruw binair bestand geladen bij $0100 (hoogstens 52 KB, tot de tegelpatronen bij $D000)."
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "No hi ha cap fitxer de programa (.BIN) al projecte.",
+		"error.not_read": "No s'ha pogut llegir el programa '%1'.",
+		"error.too_long": "'%1' fa %2 bytes, més del que pot ocupar un programa Minima68 (%3 bytes des de $0100 fins als patrons de mosaic a $D000).",
+		"error.too_short": "'%1' és buit (%2 bytes); un fitxer de programa Minima68 (.BIN) conté el programa que s'executa a $0100.",
+		"setting.machine": "Màquina",
+		"setting.machine.about": "El Minima68, la màquina fictícia de 8 bits d'Inufuto amb un MC6800. Només té un model.",
+		"setting.lowpass": "Filtre de pas baix",
+		"setting.lowpass.about": "Suavitza el so d'ona quadrada amb un filtre de pas baix d'un pol (uns 1,5 kHz). Dóna forma al so del projecte, de manera que una pel·lícula el registra; desactiveu-lo per obtenir les ones quadrades pures de la màquina.",
+		"slot.game": "Programa (.BIN)",
+		"slot.game.help": "Un programa Minima68: un binari pur carregat a $0100 (52 KB com a màxim, fins als patrons de mosaic a $D000)."
+	}
+}

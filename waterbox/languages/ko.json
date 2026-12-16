@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "프로젝트에 프로그램 파일(.BIN)이 없습니다.",
+		"error.not_read": "프로그램 '%1'을(를) 읽을 수 없습니다.",
+		"error.too_long": "'%1'의 크기는 %2바이트로, Minima68 프로그램이 가질 수 있는 최대 크기($0100부터 $D000의 타일 패턴까지 %3바이트)를 초과합니다.",
+		"error.too_short": "'%1'이(가) 비어 있습니다(%2바이트). Minima68 프로그램 파일(.BIN)에는 $0100에서 실행되는 프로그램이 들어 있습니다.",
+		"setting.machine": "기기",
+		"setting.machine.about": "Minima68은 MC6800을 중심으로 한 Inufuto의 가상 8비트 기기입니다. 모델은 하나뿐입니다.",
+		"setting.lowpass": "저역 통과 필터",
+		"setting.lowpass.about": "1차 저역 통과 필터(약 1.5 kHz)로 구형파 소리를 부드럽게 합니다. 프로젝트의 소리를 형성하므로 무비에도 기록됩니다. 기기의 원래 구형파를 들으려면 끄세요.",
+		"slot.game": "프로그램(.BIN)",
+		"slot.game.help": "Minima68 프로그램: $0100에 로드되는 원시 바이너리(최대 52 KB, $D000의 타일 패턴까지)."
+	}
+}

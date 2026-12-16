@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Projektissa ei ole ohjelmatiedostoa (.BIN).",
+		"error.not_read": "Ohjelmaa '%1' ei voitu lukea.",
+		"error.too_long": "'%1' on %2 tavua, pidempi kuin Minima68-ohjelma voi olla (%3 tavua kohdasta $0100 laattakuvioihin kohdassa $D000).",
+		"error.too_short": "'%1' on tyhjä (%2 tavua); Minima68-ohjelmatiedosto (.BIN) sisältää ohjelman, joka suoritetaan kohdasta $0100.",
+		"setting.machine": "Kone",
+		"setting.machine.about": "Minima68 on Inufuton fiktiivinen 8-bittinen kone, joka perustuu MC6800-suorittimeen. Sillä on yksi malli.",
+		"setting.lowpass": "Alipäästösuodatin",
+		"setting.lowpass.about": "Pehmentää neliöaaltomaista ääntä ensimmäisen asteen alipäästösuodattimella (noin 1,5 kHz). Se muokkaa projektin ääntä, joten elokuva tallentaa sen; kytke se pois, jos haluat koneen raa'at neliöaallot.",
+		"slot.game": "Ohjelma (.BIN)",
+		"slot.game.help": "Minima68-ohjelma: raaka binääritiedosto, joka ladataan kohtaan $0100 (enintään 52 KB, laattakuvioihin kohdassa $D000 saakka)."
+	}
+}

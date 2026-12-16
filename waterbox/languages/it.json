@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Nel progetto non c'è alcun file di programma (.BIN).",
+		"error.not_read": "Non è stato possibile leggere il programma '%1'.",
+		"error.too_long": "'%1' misura %2 byte, più di quanto possa essere lungo un programma per Minima68 (%3 byte da $0100 fino ai motivi delle piastrelle a $D000).",
+		"error.too_short": "'%1' è vuoto (%2 byte); un file di programma per Minima68 (.BIN) contiene il programma che viene eseguito da $0100.",
+		"setting.machine": "Macchina",
+		"setting.machine.about": "Il Minima68, la macchina fittizia a 8 bit di Inufuto basata su un MC6800. Ha un solo modello.",
+		"setting.lowpass": "Filtro passa-basso",
+		"setting.lowpass.about": "Ammorbidisce il suono a onda quadra con un filtro passa-basso a un polo (circa 1,5 kHz). Dà forma al suono di un progetto, quindi viene registrato in un film; disattivalo per ottenere le onde quadre grezze della macchina.",
+		"slot.game": "Programma (.BIN)",
+		"slot.game.help": "Un programma per Minima68: un binario grezzo caricato a $0100 (52 KB al massimo, fino ai motivi delle piastrelle a $D000)."
+	}
+}

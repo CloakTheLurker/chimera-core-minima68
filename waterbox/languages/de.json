@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Im Projekt ist keine Programmdatei (.BIN).",
+		"error.not_read": "Das Programm '%1' konnte nicht gelesen werden.",
+		"error.too_long": "'%1' hat %2 Bytes und ist damit länger, als ein Programm für Minima68 sein kann (%3 Bytes von $0100 bis zu den Kachelmustern bei $D000).",
+		"error.too_short": "'%1' ist leer (%2 Bytes); eine Programmdatei für Minima68 (.BIN) enthält das Programm, das ab $0100 läuft.",
+		"setting.machine": "Maschine",
+		"setting.machine.about": "Der Minima68, Inufutos fiktive 8-Bit-Maschine mit einem MC6800. Er hat ein einziges Modell.",
+		"setting.lowpass": "Tiefpassfilter",
+		"setting.lowpass.about": "Mildert den Rechteckklang mit einem Tiefpassfilter erster Ordnung (etwa 1,5 kHz). Es prägt den Klang eines Projekts und wird deshalb in einem Film aufgezeichnet; schalten Sie es aus, um die rohen Rechteckwellen der Maschine zu hören.",
+		"slot.game": "Programm (.BIN)",
+		"slot.game.help": "Ein Programm für Minima68: eine reine Binärdatei, geladen ab $0100 (höchstens 52 KB, bis zu den Kachelmustern bei $D000)."
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "项目中没有程序文件（.BIN）。",
+		"error.not_read": "无法读取程序“%1”。",
+		"error.too_long": "“%1”大小为 %2 字节，超过了 Minima68 程序允许的长度（从 $0100 到 $D000 的图块图案共 %3 字节）。",
+		"error.too_short": "“%1”为空（%2 字节）；Minima68 程序文件（.BIN）包含从 $0100 开始运行的程序。",
+		"setting.machine": "机器",
+		"setting.machine.about": "Minima68 是 Inufuto 围绕 MC6800 设计的虚构 8 位机器。它只有一个型号。",
+		"setting.lowpass": "低通滤波器",
+		"setting.lowpass.about": "用一阶低通滤波器（约 1.5 kHz）柔化方波声音。它会影响项目的声音，因此会被录像记录；关闭它可听到机器原始的方波。",
+		"slot.game": "程序（.BIN）",
+		"slot.game.help": "Minima68 程序：加载到 $0100 的原始二进制文件（最大 52 KB，直到 $D000 的图块图案）。"
+	}
+}

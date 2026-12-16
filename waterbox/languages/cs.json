@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "V projektu není žádný soubor programu (.BIN).",
+		"error.not_read": "Program '%1' se nepodařilo přečíst.",
+		"error.too_long": "'%1' má %2 bajtů, což je více, než může mít program Minima68 (%3 bajtů od $0100 po vzory dlaždic na $D000).",
+		"error.too_short": "'%1' je prázdný (%2 bajtů); soubor programu Minima68 (.BIN) obsahuje program, který běží od $0100.",
+		"setting.machine": "Stroj",
+		"setting.machine.about": "Minima68, fiktivní 8bitový stroj od Inufuta s procesorem MC6800. Má jediný model.",
+		"setting.lowpass": "Dolní propust",
+		"setting.lowpass.about": "Zjemňuje zvuk čtvercových vln dolní propustí prvního řádu (asi 1,5 kHz). Utváří zvuk projektu, takže ho nahrává film; vypněte ji pro surové čtvercové vlny stroje.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Program Minima68: surový binární soubor načtený na $0100 (nejvýše 52 KB, po vzory dlaždic na $D000)."
+	}
+}

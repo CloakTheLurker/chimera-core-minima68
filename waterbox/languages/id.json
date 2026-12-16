@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Tidak ada berkas program (.BIN) di proyek.",
+		"error.not_read": "Program '%1' tidak dapat dibaca.",
+		"error.too_long": "'%1' berukuran %2 byte, lebih panjang daripada program Minima68 (%3 byte dari $0100 hingga pola ubin di $D000).",
+		"error.too_short": "'%1' kosong (%2 byte); berkas program Minima68 (.BIN) berisi program yang berjalan di $0100.",
+		"setting.machine": "Mesin",
+		"setting.machine.about": "Minima68, mesin 8-bit fiktif karya Inufuto dengan MC6800. Mesin ini hanya memiliki satu model.",
+		"setting.lowpass": "Filter lolos-rendah",
+		"setting.lowpass.about": "Melembutkan suara gelombang persegi dengan filter lolos-rendah satu kutub (sekitar 1,5 kHz). Ini membentuk suara proyek, sehingga film merekamnya; matikan untuk gelombang persegi mentah mesin.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Program Minima68: biner mentah yang dimuat di $0100 (paling banyak 52 KB, hingga pola ubin di $D000)."
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "W projekcie nie ma pliku programu (.BIN).",
+		"error.not_read": "Nie udało się odczytać programu '%1'.",
+		"error.too_long": "'%1' ma %2 bajtów, więcej, niż może mieć program Minima68 (%3 bajtów od $0100 do wzorów kafelków pod $D000).",
+		"error.too_short": "'%1' jest pusty (%2 bajtów); plik programu Minima68 (.BIN) zawiera program uruchamiany od $0100.",
+		"setting.machine": "Maszyna",
+		"setting.machine.about": "Minima68, fikcyjna 8-bitowa maszyna Inufuto z procesorem MC6800. Ma jeden model.",
+		"setting.lowpass": "Filtr dolnoprzepustowy",
+		"setting.lowpass.about": "Złagadza dźwięk fali prostokątnej filtrem dolnoprzepustowym pierwszego rzędu (około 1,5 kHz). Kształtuje dźwięk projektu, więc jest zapisywany w filmie; wyłącz go, aby usłyszeć surowe fale prostokątne maszyny.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Program Minima68: surowy plik binarny ładowany pod $0100 (co najwyżej 52 KB, do wzorów kafelków pod $D000)."
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "A projektben nincs programfájl (.BIN).",
+		"error.not_read": "A(z) '%1' programot nem sikerült beolvasni.",
+		"error.too_long": "A(z) '%1' %2 bájtos, több annál, mint amekkora egy Minima68-program lehet (%3 bájt a $0100-tól a $D000-nál lévő csempemintákig).",
+		"error.too_short": "A(z) '%1' üres (%2 bájt); egy Minima68-programfájl (.BIN) azt a programot tartalmazza, amely a $0100-tól fut.",
+		"setting.machine": "Gép",
+		"setting.machine.about": "A Minima68 Inufuto kitalált 8 bites gépe MC6800 processzorral. Egyetlen modellel rendelkezik.",
+		"setting.lowpass": "Aluláteresztő szűrő",
+		"setting.lowpass.about": "Egy elsőfokú aluláteresztő szűrővel (körülbelül 1,5 kHz) lágyítja a négyszöghangot. Formálja a projekt hangját, ezért egy film rögzíti; kapcsolja ki, hogy a gép nyers négyszögjeleit kapja.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Egy Minima68-program: nyers bináris fájl, amely a $0100-ra töltődik be (legfeljebb 52 KB, a $D000-nál lévő csempemintákig)."
+	}
+}

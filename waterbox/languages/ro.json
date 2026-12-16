@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Nu există niciun fișier de program (.BIN) în proiect.",
+		"error.not_read": "Programul '%1' nu a putut fi citit.",
+		"error.too_long": "'%1' are %2 octeți, mai mult decât poate avea un program Minima68 (%3 octeți de la $0100 până la modelele de dale de la $D000).",
+		"error.too_short": "'%1' este gol (%2 octeți); un fișier de program Minima68 (.BIN) conține programul care rulează de la $0100.",
+		"setting.machine": "Mașină",
+		"setting.machine.about": "Minima68, mașina fictivă pe 8 biți a lui Inufuto cu un MC6800. Are un singur model.",
+		"setting.lowpass": "Filtru trece-jos",
+		"setting.lowpass.about": "Netzește sunetul sub formă de undă pătrată cu un filtru trece-jos de ordinul întâi (aproximativ 1,5 kHz). Modelează sunetul unui proiect, așa că este înregistrat într-un film; dezactivați-l pentru undele pătrate brute ale mașinii.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Un program Minima68: un binar brut încărcat la $0100 (cel mult 52 KB, până la modelele de dale de la $D000)."
+	}
+}

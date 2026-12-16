@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Không có tệp chương trình (.BIN) nào trong dự án.",
+		"error.not_read": "Không thể đọc chương trình '%1'.",
+		"error.too_long": "'%1' có %2 byte, dài hơn mức một chương trình Minima68 có thể có (%3 byte từ $0100 đến các mẫu ô ở $D000).",
+		"error.too_short": "'%1' trống (%2 byte); tệp chương trình Minima68 (.BIN) chứa chương trình chạy từ $0100.",
+		"setting.machine": "Máy",
+		"setting.machine.about": "Minima68, cỗ máy 8 bit hư cấu của Inufuto xoay quanh MC6800. Nó chỉ có một mẫu.",
+		"setting.lowpass": "Bộ lọc thông thấp",
+		"setting.lowpass.about": "Làm dịu âm thanh sóng vuông bằng bộ lọc thông thấp một cực (khoảng 1,5 kHz). Nó định hình âm thanh của dự án nên phim có ghi lại; hãy tắt nó để nghe sóng vuông thô của máy.",
+		"slot.game": "Chương trình (.BIN)",
+		"slot.game.help": "Một chương trình Minima68: tệp nhị phân thô được nạp tại $0100 (tối đa 52 KB, đến các mẫu ô ở $D000)."
+	}
+}

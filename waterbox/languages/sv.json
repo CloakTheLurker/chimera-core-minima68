@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Det finns ingen programfil (.BIN) i projektet.",
+		"error.not_read": "Programmet '%1' kunde inte läsas.",
+		"error.too_long": "'%1' är %2 byte, längre än ett Minima68-program kan vara (%3 byte från $0100 till kakelmönstren vid $D000).",
+		"error.too_short": "'%1' är tomt (%2 byte); en Minima68-programfil (.BIN) innehåller programmet som körs från $0100.",
+		"setting.machine": "Maskin",
+		"setting.machine.about": "Minima68, Inufutos fiktiva 8-bitarsmaskin med en MC6800. Den har en enda modell.",
+		"setting.lowpass": "Lågpassfilter",
+		"setting.lowpass.about": "Mjukar upp fyrkantsvågsljudet med ett lågpassfilter av första ordningen (cirka 1,5 kHz). Det formar ett projekts ljud, så en film spelar in det; stäng av det för maskinens råa fyrkantsvågor.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Ett Minima68-program: en rå binärfil som laddas vid $0100 (högst 52 KB, upp till kakelmönstren vid $D000)."
+	}
+}

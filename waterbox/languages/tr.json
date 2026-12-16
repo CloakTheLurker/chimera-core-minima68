@@ -1,0 +1,14 @@
+{
+	"texts": {
+		"error.no_file": "Projede program dosyası (.BIN) yok.",
+		"error.not_read": "'%1' programı okunamadı.",
+		"error.too_long": "'%1' %2 bayt; bir Minima68 programının olabileceğinden daha uzun (%3 bayt, $0100'dan $D000'daki karo desenlerine kadar).",
+		"error.too_short": "'%1' boş (%2 bayt); bir Minima68 program dosyası (.BIN) $0100'da çalışan programı içerir.",
+		"setting.machine": "Makine",
+		"setting.machine.about": "Minima68, Inufuto'nun MC6800 çevresindeki kurgusal 8 bit makinesi. Tek modeli vardır.",
+		"setting.lowpass": "Alçak geçiren filtre",
+		"setting.lowpass.about": "Kare dalga sesini birinci dereceden alçak geçiren filtreyle (yaklaşık 1,5 kHz) yumuşatır. Bir projenin sesini şekillendirir, dolayısıyla bir filmde kaydedilir; makinenin ham kare dalgaları için kapatın.",
+		"slot.game": "Program (.BIN)",
+		"slot.game.help": "Bir Minima68 programı: $0100'a yüklenen ham ikili dosya (en çok 52 KB, $D000'daki karo desenlerine kadar)."
+	}
+}
